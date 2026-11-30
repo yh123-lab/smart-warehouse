@@ -1,10 +1,11 @@
 # 智慧仓储管理系统 (Smart Warehouse)
 
-基于 Spring Boot + MyBatis-Plus 的智慧仓储管理系统，涵盖商品管理、库存管理、出入库、低库存预警等核心功能。
+基于 **Java EE 8（javax.*）+ 外置 Tomcat 9 + WAR 部署**的智慧仓储管理系统，涵盖商品管理、库存管理、出入库、低库存预警等核心功能。
 
 ## 技术栈
 
-- **后端**: Spring Boot 2.7.18、Spring Security、MyBatis-Plus 3.5.5
+- **技术基线**: Java EE 8（`javax.*` 命名空间，不使用 Jakarta EE 9+）、外置 Tomcat 9、JDK 8/11、Maven、MySQL 8
+- **后端框架**: Spring Boot 2.7.18（WAR 打包，`SpringBootServletInitializer` 启动）、Spring Security、MyBatis-Plus 3.5.5
 - **数据库**: MySQL 8.0
 - **工具**: Lombok、Hibernate Validator
 
@@ -34,9 +35,10 @@ smart-warehouse/
 ## 快速启动
 
 ### 1. 环境准备
-- JDK 11+
+- JDK 8 或 11（固定基线，不使用 JDK 17+）
 - Maven 3.6+
 - MySQL 8.0
+- 外置 Apache Tomcat **9.x**（Servlet 4.0 / Java EE 8，不使用 Tomcat 10+）
 
 ### 2. 初始化数据库
 ```bash
@@ -53,21 +55,29 @@ spring:
     password: your_password
 ```
 
-### 4. 启动项目
+### 4. 构建与部署（外置 Tomcat 9）
 
-**方式一：IDEA 启动**
-- 用 IDEA 打开项目，等待 Maven 依赖下载完成
-- 找到 `SmartWarehouseApplication.java`，右键运行
-
-**方式二：命令行启动**
 ```bash
-mvn clean install -DskipTests
-java -jar target/smart-warehouse-1.0.0.jar
+# 构建 WAR 包（JDK 8/11 环境）
+mvn clean package -DskipTests
+
+# 将 WAR 复制到 Tomcat 9 的 webapps 目录
+copy target\smart-warehouse.war <TOMCAT_HOME>\webapps\
+
+# 启动 Tomcat
+<TOMCAT_HOME>\bin\startup.bat   # Windows
+<TOMCAT_HOME>/bin/startup.sh    # Linux
 ```
 
-启动成功后访问：http://localhost:8080
+Tomcat 开启 autoDeploy 时，复制 WAR 后会自动热部署（启动约 1-2 分钟）。
+
+部署成功后访问：**http://localhost:8080/smart-warehouse/**（管理页面与 API 均带上下文路径前缀）
+
+> 说明：应用由 `SpringBootServletInitializer` 在外置 Tomcat 中启动，`server.port` 等内嵌配置失效，端口/上下文由 Tomcat 决定。
 
 ## API 接口
+
+> 以下路径均省略上下文前缀 `/smart-warehouse`，实际请求为 `http://localhost:8080/smart-warehouse/api/...`
 
 ### 商品管理
 | 方法 | 路径 | 说明 |
@@ -101,26 +111,28 @@ java -jar target/smart-warehouse-1.0.0.jar
 ## 测试示例
 
 ```bash
+BASE=http://localhost:8080/smart-warehouse
+
 # 新增商品
-curl -X POST http://localhost:8080/api/product \
+curl -X POST $BASE/api/product \
   -H "Content-Type: application/json" \
   -d '{"skuCode":"SKU0006","productName":"测试商品","minStock":10,"status":1}'
 
 # 查询商品列表
-curl "http://localhost:8080/api/product/page?pageNum=1&pageSize=10"
+curl "$BASE/api/product/page?pageNum=1&pageSize=10"
 
 # 创建入库单
-curl -X POST http://localhost:8080/api/stock/inbound \
+curl -X POST $BASE/api/stock/inbound \
   -H "Content-Type: application/json" \
   -d '{"skuCode":"SKU0001","quantity":50,"operator":"admin"}'
 
 # 创建出库单
-curl -X POST http://localhost:8080/api/stock/outbound \
+curl -X POST $BASE/api/stock/outbound \
   -H "Content-Type: application/json" \
   -d '{"skuCode":"SKU0001","quantity":20,"operator":"admin"}'
 
 # 触发低库存扫描
-curl -X POST http://localhost:8080/api/alert/scan
+curl -X POST $BASE/api/alert/scan
 ```
 
 ## 核心设计说明
