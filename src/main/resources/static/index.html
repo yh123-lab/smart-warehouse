@@ -211,7 +211,11 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const API = '/api';
+const API = (() => {
+  /* 适配外置 Tomcat 上下文路径（如 /smart-warehouse）；ROOT 部署时仍为 /api */
+  const p = window.location.pathname.replace(/\/[^/]*$/, '');
+  return (p === '' || p === '/') ? '/api' : p + '/api';
+})();
 let productPage = 1, orderPage = 1;
 let editingProductId = null;
 

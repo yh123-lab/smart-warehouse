@@ -15,11 +15,13 @@
     <groupId>com.smartwarehouse</groupId>
     <artifactId>smart-warehouse</artifactId>
     <version>1.0.0</version>
+    <packaging>war</packaging>
     <name>smart-warehouse</name>
     <description>智慧仓储管理系统</description>
 
     <properties>
-        <java.version>11</java.version>
+        <!-- 技术基线：Java EE 8 (javax.*) + Tomcat 9 + JDK 8/11 -->
+        <java.version>8</java.version>
         <mybatis-plus.version>3.5.5</mybatis-plus.version>
     </properties>
 
@@ -28,6 +30,13 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- 外置 Tomcat 9（Java EE 8 / Servlet 4.0）：打包 WAR 时由外部容器提供，不打入 WAR -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
+            <scope>provided</scope>
         </dependency>
 
         <!-- Spring Security -->
@@ -77,19 +86,12 @@
     </dependencies>
 
     <build>
+        <finalName>smart-warehouse</finalName>
         <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration>
-                    <excludes>
-                        <exclude>
-                            <groupId>org.projectlombok</groupId>
-                            <artifactId>lombok</artifactId>
-                        </exclude>
-                    </excludes>
-                </configuration>
-            </plugin>
+            <!--
+                部署外置 Tomcat 9 时不使用 spring-boot repackage：
+                保留纯标准 WAR 结构（WEB-INF/lib + lib-provided），由 SpringBootServletInitializer 启动
+            -->
         </plugins>
     </build>
 </project>
