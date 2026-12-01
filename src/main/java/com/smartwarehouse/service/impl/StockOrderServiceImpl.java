@@ -3,6 +3,7 @@ package com.smartwarehouse.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.smartwarehouse.common.BusinessException;
 import com.smartwarehouse.entity.Inventory;
 import com.smartwarehouse.entity.StockOrder;
 import com.smartwarehouse.mapper.StockOrderMapper;
@@ -39,6 +40,14 @@ public class StockOrderServiceImpl extends ServiceImpl<StockOrderMapper, StockOr
     @Override
     @Transactional
     public boolean createOutbound(StockOrder order) {
+        Inventory inv = inventoryService.getOne(new LambdaQueryWrapper<Inventory>()
+                .eq(Inventory::getSkuCode, order.getSkuCode()));
+        int locked = (inv == null || inv.getLockedQuantity() == null) ? 0 : inv.getLockedQuantity();
+        int available = inv == null ? 0 : inv.getQuantity() - locked;
+        if (available < order.getQuantity()) {
+            throw new BusinessException("available stock not enough: available=" + available
+                    + ", request=" + order.getQuantity() + ", sku=" + order.getSkuCode());
+        }
         order.setOrderNo(generateOrderNo("OUT"));
         order.setOrderType("OUT");
         order.setStatus("COMPLETED");
