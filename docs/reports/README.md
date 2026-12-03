@@ -2,20 +2,20 @@
 
 张胜雄　24110741019　24 软工 1 班
 
-八次实验报告的 Word 定稿，以及与报告插图对应的原始截图。技术基线：Java 8 + Spring Boot 2.7.18（Servlet 4.0、javax.*）+ 外置 Tomcat 9.0.124（WAR）+ MyBatis-Plus 3.5.5 + MySQL 8，未使用 jakarta.*。
+八次实验报告，每个实验一个目录：目录内 `.pdf` 可直接在 GitHub 上在线预览，`.docx` 是可编辑原稿。技术基线：Java 8 + Spring Boot 2.7.18（Servlet 4.0、javax.*）+ 外置 Tomcat 9.0.124（WAR）+ MyBatis-Plus 3.5.5 + MySQL 8，未使用 jakarta.*。
 
 ## 报告清单
 
-| 实验 | 文件 | 主题 |
+| 实验 | 目录（点 PDF 预览） | 主题 |
 | --- | --- | --- |
-| 一 | 实验1_环境与Servlet基础.docx | JDK / Maven / Tomcat 基线、HelloServlet 与 404 排查 |
-| 二 | 实验2_JSP_MVC与JDBC_CRUD.docx | 图书借阅 MVC 与 JDBC CRUD |
-| 三 | 实验3_会话_过滤器_JSTL与重构.docx | HttpSession、Filter 链、JSTL/EL、分层重构 |
-| 四 | 实验4_AI辅助编程与正式选题.docx | AI 辅助与选题定稿（智慧仓储） |
-| 五 | 实验5_业务闭环与首次外部部署.docx | 入库 / 出库 / 预警闭环、WAR 首次部署 |
-| 六 | 实验6_配对编程互部署搭档项目.docx | 部署搭档项目（studentscore）与只读走查 |
-| 七 | 实验7_双向部署确认与部署加固.docx | 双向确认四判据、三项加固、工件清单 |
-| 八 | 实验8_GitHub最终提交与课程总结.docx | 仓库十项检查、演示脚本、课程总结 |
+| 一 | [实验1_环境与Servlet基础](实验1_环境与Servlet基础/实验1_环境与Servlet基础.pdf) | JDK / Maven / Tomcat 基线、HelloServlet 与 404 排查 |
+| 二 | [实验2_JSP_MVC与JDBC_CRUD](实验2_JSP_MVC与JDBC_CRUD/实验2_JSP_MVC与JDBC_CRUD.pdf) | 图书借阅 MVC 与 JDBC CRUD |
+| 三 | [实验3_会话_过滤器_JSTL与重构](实验3_会话_过滤器_JSTL与重构/实验3_会话_过滤器_JSTL与重构.pdf) | HttpSession、Filter 链、JSTL/EL、分层重构 |
+| 四 | [实验4_AI辅助编程与正式选题](实验4_AI辅助编程与正式选题/实验4_AI辅助编程与正式选题.pdf) | AI 辅助与选题定稿（智慧仓储） |
+| 五 | [实验5_业务闭环与首次外部部署](实验5_业务闭环与首次外部部署/实验5_业务闭环与首次外部部署.pdf) | 入库 / 出库 / 预警闭环、WAR 首次部署 |
+| 六 | [实验6_配对编程互部署搭档项目](实验6_配对编程互部署搭档项目/实验6_配对编程互部署搭档项目.pdf) | 部署搭档项目（studentscore）与只读走查 |
+| 七 | [实验7_双向部署确认与部署加固](实验7_双向部署确认与部署加固/实验7_双向部署确认与部署加固.pdf) | 双向确认四判据、三项加固、工件清单 |
+| 八 | [实验8_GitHub最终提交与课程总结](实验8_GitHub最终提交与课程总结/实验8_GitHub最终提交与课程总结.pdf) | 仓库十项检查、演示脚本、课程总结 |
 
 ## 截图
 
